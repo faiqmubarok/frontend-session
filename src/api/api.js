@@ -1,32 +1,20 @@
-const BASE_URL = "https://693e1be6f55f1be793045a44.mockapi.io/api";
+import { axiosInstance } from "@/lib/axios";
 
 export const getUsers = async () => {
-  const res = await fetch(`${BASE_URL}/users`);
-  return res.json();
+  const res = await axiosInstance.get("/users");
+  return res?.data;
 };
 
 export const createUser = async (data) => {
-  const res = await fetch(`${BASE_URL}/users`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return res.json();
+  const res = await axiosInstance.post("/users", data);
+  return res?.data;
 };
 
 export const updateUser = async (id, data) => {
-  const res = await fetch(`${BASE_URL}/users/${id}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-  return res.json();
+  const res = await axiosInstance.put(`/users/${id}`, data);
+  return res?.data;
 };
 
 export const deleteUser = async (id) => {
-  await fetch(`${BASE_URL}/users/${id}`, {
-    method: "DELETE",
-  });
+  await axiosInstance.delete(`/users/${id}`);
 };
